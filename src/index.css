@@ -112,6 +112,25 @@
     --text-secondary: #9ca3af;
     --border-color: #374151;
   }
+  
+  /* Thème blanc pur et lumineux */
+  .theme-white {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --bg-chat: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+  }
+  
+  .dark.theme-white {
+    --bg-primary: #1f2937;
+    --bg-secondary: #111827;
+    --bg-chat: #1f2937;
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --border-color: #374151;
+  }
 }
 
 @layer components {
@@ -264,6 +283,143 @@
   
   .dark.theme-gray .prose table.min-w-full tbody tr:hover {
     background-color: #1f2937 !important;
+  }
+  
+  /* ========================================
+     THÈME BLANC - Pur et lumineux
+     ======================================== */
+  
+  /* Thème blanc - Glassmorphic */
+  .theme-white .glassmorphic {
+    background-color: #ffffff !important;
+    backdrop-filter: none !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: none !important;
+  }
+  
+  .theme-white .glassmorphic-card {
+    background-color: #ffffff !important;
+    backdrop-filter: none !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  /* Thème blanc - Topbar */
+  .theme-white .topbar-grok {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+  }
+  
+  /* Thème blanc - Chat window */
+  .theme-white .chat-window,
+  .theme-white .message-bubble-assistant,
+  .theme-white .input-area,
+  .theme-white [class*="clara"][class*="sidebar"],
+  .theme-white [class*="message"][class*="assistant"],
+  .theme-white div[class*="assistant"],
+  .theme-white div[class*="message"]:not([class*="user"]),
+  .theme-white div[class*="clara"],
+  .theme-white aside[class*="clara"] {
+    background-color: #ffffff !important;
+  }
+  
+  /* Thème blanc - Sidebar */
+  .theme-white aside,
+  .theme-white .sidebar,
+  .theme-white nav[class*="sidebar"],
+  .theme-white div[class*="sidebar"]:not([class*="clara"]) {
+    background-color: #ffffff !important;
+    border-right: 1px solid #e5e7eb !important;
+  }
+  
+  /* Thème blanc - Messages utilisateur */
+  .theme-white .message-bubble-user {
+    background-color: #f3f4f6 !important;
+    color: #111827 !important;
+  }
+  
+  /* Thème blanc - Input area */
+  .theme-white .input-area {
+    background-color: #ffffff !important;
+    border-top: 1px solid #e5e7eb !important;
+  }
+  
+  /* Thème blanc - Boutons */
+  .theme-white .btn-primary {
+    background-color: #3b82f6 !important;
+    color: #ffffff !important;
+  }
+  
+  .theme-white .btn-primary:hover {
+    background-color: #2563eb !important;
+  }
+  
+  .theme-white .btn-secondary {
+    background-color: #f3f4f6 !important;
+    color: #111827 !important;
+  }
+  
+  .theme-white .btn-secondary:hover {
+    background-color: #e5e7eb !important;
+  }
+  
+  /* Thème blanc - Tables */
+  .theme-white .prose table.min-w-full th {
+    background-color: #3b82f6 !important;
+    color: #ffffff !important;
+  }
+  
+  .theme-white .prose table.min-w-full {
+    border-color: #e5e7eb !important;
+  }
+  
+  .theme-white .prose table.min-w-full tbody tr:hover {
+    background-color: #f9fafb !important;
+  }
+  
+  /* Thème blanc - Gradient de fond */
+  .theme-white .bg-gradient-to-br {
+    background: linear-gradient(to bottom right, #ffffff, #f9fafb) !important;
+  }
+  
+  /* Thème blanc - Mode sombre */
+  .dark.theme-white .glassmorphic,
+  .dark.theme-white .glassmorphic-card,
+  .dark.theme-white .topbar-grok,
+  .dark.theme-white .chat-window,
+  .dark.theme-white .message-bubble-assistant,
+  .dark.theme-white .input-area,
+  .dark.theme-white [class*="clara"][class*="sidebar"],
+  .dark.theme-white div[class*="assistant"],
+  .dark.theme-white div[class*="clara"],
+  .dark.theme-white aside[class*="clara"] {
+    background-color: #1f2937 !important;
+    border-color: #374151 !important;
+  }
+  
+  .dark.theme-white aside,
+  .dark.theme-white .sidebar,
+  .dark.theme-white nav[class*="sidebar"],
+  .dark.theme-white div[class*="sidebar"]:not([class*="clara"]) {
+    background-color: #1f2937 !important;
+    border-right: 1px solid #374151 !important;
+  }
+  
+  .dark.theme-white .prose table.min-w-full th {
+    background-color: #3b82f6 !important;
+    color: #ffffff !important;
+  }
+  
+  .dark.theme-white .prose table.min-w-full {
+    border-color: #374151 !important;
+  }
+  
+  .dark.theme-white .prose table.min-w-full tbody tr:hover {
+    background-color: #374151 !important;
+  }
+  
+  .dark.theme-white .bg-gradient-to-br {
+    background: linear-gradient(to bottom right, #1f2937, #111827) !important;
   }
 }
 
@@ -1454,19 +1610,45 @@ textarea {
    Appliqués avec !important pour surcharger tout
    ======================================== */
 
-/* Messages assistant - Fond blanc transparent glassmorphic */
+/* Messages assistant - Fond gris solide SANS blur ni ombre */
 .theme-gray .glassmorphic {
-  background: rgba(255, 255, 255, 0.7) !important;
-  backdrop-filter: blur(10px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  box-shadow: 0 8px 32px rgb(255 255 255) !important;
+  background-color: #fcfcfc !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 .dark.theme-gray .glassmorphic {
-  background: rgba(31, 41, 55, 0.7) !important;
-  backdrop-filter: blur(10px) !important;
-  border: 1px solid rgba(75, 85, 99, 0.2) !important;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+  background-color: #111827 !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ========================================
+   THÈME GRIS - SIDEBAR HISTORIQUE DES CHATS
+   Fond gris uniforme : #fcfcfc (rgba(252, 252, 252))
+   ======================================== */
+
+/* Sidebar historique des chats - Fond gris solide SANS blur ni ombre */
+.theme-gray .glassmorphic.h-full,
+.theme-gray div.glassmorphic[class*="h-full"],
+.theme-gray .glassmorphic.animate-in {
+  background-color: #fcfcfc !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-right: 1px solid rgba(229, 231, 235, 0.3) !important;
+  box-shadow: none !important;
+}
+
+.dark.theme-gray .glassmorphic.h-full,
+.dark.theme-gray div.glassmorphic[class*="h-full"],
+.dark.theme-gray .glassmorphic.animate-in {
+  background-color: #111827 !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-right: 1px solid rgba(75, 85, 99, 0.3) !important;
+  box-shadow: none !important;
 }
 
 /* Tables - En-têtes rouge foncé avec fond blanc pour les cellules */
@@ -1808,4 +1990,602 @@ table {
 .dark\:prose-invert {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
+}
+
+
+/* ========================================
+   THÈME BLANC - FORCE MAXIMALE
+   Blanc pur #ffffff appliqué partout
+   ======================================== */
+
+/* THÈME BLANC - Fond blanc pur pour TOUT */
+html.theme-white,
+html.theme-white body,
+.theme-white,
+.theme-white body {
+  background-color: #ffffff !important;
+}
+
+/* THÈME BLANC - Topbar */
+.theme-white .topbar-grok,
+.theme-white header,
+.theme-white [class*="topbar"],
+.theme-white nav:not([class*="sidebar"]) {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* THÈME BLANC - Zone de chat principale */
+.theme-white main,
+.theme-white [class*="chat"],
+.theme-white [class*="message-container"],
+.theme-white [class*="messages"],
+.theme-white .flex-1,
+.theme-white .bg-gradient-to-br {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* THÈME BLANC - Sidebar menu gauche */
+.theme-white .main-nav-menu,
+.theme-white aside,
+.theme-white [class*="sidebar"],
+.theme-white nav[class*="sidebar"],
+.theme-white div[class*="sidebar"] {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  border-right: 1px solid #e5e7eb !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* THÈME BLANC - Sidebar historique des chats (glassmorphic) */
+.theme-white .glassmorphic,
+.theme-white .glassmorphic-card,
+.theme-white [class*="glassmorphic"] {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* THÈME BLANC - Messages assistant */
+.theme-white [class*="assistant"],
+.theme-white [class*="message"]:not([class*="user"]),
+.theme-white .message-bubble-assistant {
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* THÈME BLANC - Zone de saisie */
+.theme-white [class*="input"],
+.theme-white textarea,
+.theme-white .input-area {
+  background-color: #ffffff !important;
+  border-color: #e5e7eb !important;
+}
+
+/* THÈME BLANC - Supprimer TOUTE brume/blur/ombre */
+.theme-white *::before,
+.theme-white *::after {
+  box-shadow: none !important;
+}
+
+.theme-white [style*="box-shadow"],
+.theme-white [style*="backdrop-filter"] {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* THÈME BLANC - Forcer le fond blanc sur les divs principaux */
+.theme-white > div,
+.theme-white body > div,
+.theme-white #root,
+.theme-white #root > div,
+.theme-white #app,
+.theme-white #app > div {
+  background-color: #ffffff !important;
+}
+
+/* THÈME BLANC - Texte lisible */
+.theme-white,
+.theme-white * {
+  --tw-text-opacity: 1;
+}
+
+.theme-white h1,
+.theme-white h2,
+.theme-white h3,
+.theme-white h4,
+.theme-white h5,
+.theme-white h6,
+.theme-white p,
+.theme-white span,
+.theme-white div {
+  color: #111827;
+}
+
+/* THÈME BLANC - Bordures subtiles */
+.theme-white [class*="border"] {
+  border-color: #e5e7eb !important;
+}
+
+
+/* ========================================
+   THÈME BLANC - SURCHARGE DU GRADIENT ROSE
+   Force maximale pour surcharger from-white to-sakura-100
+   ======================================== */
+
+/* Surcharger le gradient principal de App.tsx */
+.theme-white .min-h-screen.bg-gradient-to-br,
+.theme-white .bg-gradient-to-br.from-white.to-sakura-100,
+.theme-white [class*="from-white"][class*="to-sakura"],
+.theme-white [class*="bg-gradient"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  --tw-gradient-from: #ffffff !important;
+  --tw-gradient-to: #ffffff !important;
+  --tw-gradient-stops: #ffffff !important;
+}
+
+/* Forcer le fond blanc sur le conteneur principal */
+.theme-white .min-h-screen {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  background: #ffffff !important;
+}
+
+/* Supprimer tout effet de brume/blur sur les bords */
+.theme-white *,
+.theme-white *::before,
+.theme-white *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Forcer le fond blanc sur tous les éléments enfants directs */
+.theme-white .min-h-screen > *,
+.theme-white .min-h-screen > div,
+.theme-white [data-clara-container],
+.theme-white [data-clara-container] > * {
+  background-color: #ffffff !important;
+}
+
+
+/* ========================================
+   THÈME BLANC - CIBLAGE DIRECT DES CLASSES TAILWIND
+   ======================================== */
+
+/* Cibler directement les classes Tailwind du gradient */
+.theme-white .from-white {
+  --tw-gradient-from: #ffffff var(--tw-gradient-from-position) !important;
+}
+
+.theme-white .to-sakura-100 {
+  --tw-gradient-to: #ffffff var(--tw-gradient-to-position) !important;
+}
+
+/* Forcer le fond blanc sur le body et html */
+html.theme-white {
+  background-color: #ffffff !important;
+}
+
+html.theme-white body {
+  background-color: #ffffff !important;
+}
+
+/* Supprimer la brume grise sur le bord droit - cibler tous les éléments avec ombre */
+.theme-white [class*="shadow"],
+.theme-white [style*="shadow"] {
+  box-shadow: none !important;
+}
+
+/* Thème blanc - Menu principal gauche */
+.theme-white .main-nav-menu {
+  background-color: #ffffff !important;
+  border-right: 1px solid #e5e7eb !important;
+  box-shadow: none !important;
+}
+
+/* Thème blanc - Variable CSS pour sidebar */
+.theme-white {
+  --sidebar-bg: #ffffff !important;
+}
+
+
+/* ========================================
+   THÈME BLANC - MENUS CONTEXTUELS BLEUS
+   Couleur bleue #3b82f6 pour les menus
+   ======================================== */
+
+/* Menus contextuels - Fond blanc avec accent bleu */
+.theme-white [class*="menu"],
+.theme-white [class*="dropdown"],
+.theme-white [class*="popup"],
+.theme-white [class*="modal"],
+.theme-white [class*="dialog"],
+.theme-white [role="menu"],
+.theme-white [role="listbox"] {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Boutons dans les menus - Accent bleu */
+.theme-white [class*="menu"] button,
+.theme-white [class*="dropdown"] button,
+.theme-white [role="menuitem"] {
+  background-color: transparent !important;
+  color: #111827 !important;
+}
+
+.theme-white [class*="menu"] button:hover,
+.theme-white [class*="dropdown"] button:hover,
+.theme-white [role="menuitem"]:hover {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* Bouton Démarrer et ses menus - Accent bleu */
+.theme-white [class*="demarrer"],
+.theme-white [class*="Demarrer"],
+.theme-white [class*="start-menu"] {
+  background-color: #ffffff !important;
+}
+
+.theme-white [class*="demarrer"] button:hover,
+.theme-white [class*="Demarrer"] button:hover {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* Menu contextuel des tables - Accent bleu */
+.theme-white [class*="table-menu"],
+.theme-white [class*="context-menu"],
+.theme-white .table-actions {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+.theme-white [class*="table-menu"] button:hover,
+.theme-white [class*="context-menu"] button:hover {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* Menu assertions conso - Accent bleu */
+.theme-white [class*="assertion"],
+.theme-white [class*="conso-menu"] {
+  background-color: #ffffff !important;
+}
+
+.theme-white [class*="assertion"] button:hover,
+.theme-white [class*="conso-menu"] button:hover {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* Sélecteurs et dropdowns - Accent bleu */
+.theme-white select,
+.theme-white [class*="select"] {
+  background-color: #ffffff !important;
+  border-color: #e5e7eb !important;
+}
+
+.theme-white select:focus,
+.theme-white [class*="select"]:focus {
+  border-color: #3b82f6 !important;
+  outline-color: #3b82f6 !important;
+}
+
+/* Options sélectionnées - Bleu */
+.theme-white option:checked,
+.theme-white [class*="selected"],
+.theme-white [aria-selected="true"] {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* SUPPRIMER TOUTE BRUME/BLUR - Force maximale */
+.theme-white .glassmorphic,
+.theme-white [class*="glass"],
+.theme-white [class*="blur"],
+.theme-white [class*="backdrop"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Bordure droite de la sidebar - Pas de brume */
+.theme-white .glassmorphic {
+  border-right: 1px solid #e5e7eb !important;
+  box-shadow: none !important;
+}
+
+/* Supprimer les ombres sur le côté droit */
+.theme-white aside,
+.theme-white [class*="sidebar"] {
+  box-shadow: none !important;
+}
+
+/* Boutons principaux - Bleu */
+.theme-white .btn-primary,
+.theme-white [class*="primary"],
+.theme-white button[class*="sakura"] {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+}
+
+.theme-white .btn-primary:hover,
+.theme-white [class*="primary"]:hover,
+.theme-white button[class*="sakura"]:hover {
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+}
+
+
+/* ========================================
+   SUPPRESSION TOTALE DE LA BRUME GRISE
+   Force maximale pour tous les thèmes
+   ======================================== */
+
+/* Supprimer TOUT effet de brume/blur/ombre sur les bords */
+.theme-white .glassmorphic,
+.theme-gray .glassmorphic,
+.glassmorphic {
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  -moz-box-shadow: none !important;
+}
+
+/* Supprimer les pseudo-éléments qui pourraient créer des ombres */
+.theme-white .glassmorphic::before,
+.theme-white .glassmorphic::after,
+.theme-gray .glassmorphic::before,
+.theme-gray .glassmorphic::after {
+  display: none !important;
+  box-shadow: none !important;
+}
+
+/* Supprimer les ombres sur les sidebars */
+.theme-white aside,
+.theme-white [class*="sidebar"],
+.theme-white nav,
+.theme-gray aside,
+.theme-gray [class*="sidebar"],
+.theme-gray nav {
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+
+/* Supprimer les ombres sur les conteneurs principaux */
+.theme-white main,
+.theme-white .flex-1,
+.theme-white [class*="chat"],
+.theme-gray main,
+.theme-gray .flex-1,
+.theme-gray [class*="chat"] {
+  box-shadow: none !important;
+}
+
+/* Forcer la suppression du backdrop-filter partout */
+.theme-white *,
+.theme-gray * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Supprimer les ombres sur les éléments avec transition */
+.theme-white .transition-all,
+.theme-white .animate-in,
+.theme-gray .transition-all,
+.theme-gray .animate-in {
+  box-shadow: none !important;
+}
+
+/* Bordure simple sans ombre pour la sidebar */
+.theme-white .glassmorphic.h-full {
+  border-right: 1px solid #e5e7eb !important;
+  box-shadow: none !important;
+  background-color: #ffffff !important;
+}
+
+.theme-gray .glassmorphic.h-full {
+  border-right: 1px solid rgba(229, 231, 235, 0.3) !important;
+  box-shadow: none !important;
+  background-color: #fcfcfc !important;
+}
+
+
+/* ========================================
+   SUPPRESSION TOTALE DE LA BRUME SUR LE CÔTÉ DROIT
+   Ciblage spécifique de tous les éléments pouvant créer une brume
+   ======================================== */
+
+/* Supprimer la brume sur la sidebar ClaraSidebar */
+.theme-white .glassmorphic.animate-in.slide-in-from-left,
+.theme-gray .glassmorphic.animate-in.slide-in-from-left,
+.glassmorphic.animate-in.slide-in-from-left {
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Supprimer la brume sur le bord droit de la zone de chat */
+.theme-white .flex-1.overflow-y-auto,
+.theme-gray .flex-1.overflow-y-auto,
+.theme-white main,
+.theme-gray main {
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+
+/* Supprimer tout effet de brume sur les conteneurs principaux */
+.theme-white [class*="flex-1"],
+.theme-gray [class*="flex-1"] {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Supprimer la brume sur les éléments avec z-index élevé */
+.theme-white [style*="z-index"],
+.theme-gray [style*="z-index"] {
+  box-shadow: none !important;
+}
+
+/* Supprimer la brume sur les éléments de transition */
+.theme-white .transition-all,
+.theme-gray .transition-all,
+.theme-white .duration-300,
+.theme-gray .duration-300 {
+  box-shadow: none !important;
+}
+
+/* Forcer la suppression de toute ombre sur le côté droit du chat */
+.theme-white .max-w-4xl,
+.theme-gray .max-w-4xl {
+  box-shadow: none !important;
+}
+
+/* Supprimer les ombres sur les conteneurs de messages */
+.theme-white [class*="message"],
+.theme-gray [class*="message"] {
+  box-shadow: none !important;
+}
+
+/* Supprimer la brume sur le conteneur principal de l'application */
+.theme-white #root,
+.theme-gray #root,
+.theme-white #root > div,
+.theme-gray #root > div {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Supprimer la brume sur les éléments avec overflow */
+.theme-white [class*="overflow"],
+.theme-gray [class*="overflow"] {
+  box-shadow: none !important;
+}
+
+/* Supprimer la brume sur les éléments flex */
+.theme-white .flex,
+.theme-gray .flex {
+  box-shadow: none !important;
+}
+
+/* Supprimer la brume sur le conteneur Clara */
+.theme-white [data-clara-container],
+.theme-gray [data-clara-container],
+.theme-white [data-clara-container] > *,
+.theme-gray [data-clara-container] > * {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+
+/* ========================================
+   SUPPRESSION DÉFINITIVE DE LA BRUME ROSE/GRISE
+   Forcer le fond uniforme sur TOUT le conteneur
+   ======================================== */
+
+/* THÈME BLANC - Supprimer le gradient rose to-sakura-100 */
+.theme-white .min-h-screen,
+.theme-white .min-h-screen.bg-gradient-to-br,
+.theme-white [class*="to-sakura"],
+.theme-white [class*="sakura-100"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  background-color: #ffffff !important;
+}
+
+/* THÈME GRIS - Supprimer le gradient rose to-sakura-100 */
+.theme-gray .min-h-screen,
+.theme-gray .min-h-screen.bg-gradient-to-br,
+.theme-gray [class*="to-sakura"],
+.theme-gray [class*="sakura-100"] {
+  background: #fcfcfc !important;
+  background-image: none !important;
+  background-color: #fcfcfc !important;
+}
+
+/* Forcer le fond sur le conteneur principal */
+.theme-white > div,
+.theme-white .min-h-screen > div,
+.theme-white .bg-gradient-to-br > div {
+  background-color: #ffffff !important;
+}
+
+.theme-gray > div,
+.theme-gray .min-h-screen > div,
+.theme-gray .bg-gradient-to-br > div {
+  background-color: #fcfcfc !important;
+}
+
+/* Supprimer le wallpaper blur pour les thèmes blanc et gris */
+.theme-white [style*="filter: blur"],
+.theme-gray [style*="filter: blur"] {
+  filter: none !important;
+  opacity: 0 !important;
+}
+
+/* Forcer le fond sur la zone de chat principale */
+.theme-white .flex.h-screen.w-full,
+.theme-white .relative.z-10.flex.h-screen.w-full {
+  background-color: #ffffff !important;
+}
+
+.theme-gray .flex.h-screen.w-full,
+.theme-gray .relative.z-10.flex.h-screen.w-full {
+  background-color: #fcfcfc !important;
+}
+
+/* Supprimer toute ombre sur le côté droit de la zone de chat */
+.theme-white .flex-1.flex.flex-col.h-full,
+.theme-gray .flex-1.flex.flex-col.h-full {
+  box-shadow: none !important;
+  background-color: inherit !important;
+}
+
+/* Forcer le fond sur le conteneur de messages */
+.theme-white .flex-1.overflow-y-auto.p-6,
+.theme-gray .flex-1.overflow-y-auto.p-6 {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Supprimer la brume sur les éléments avec position relative */
+.theme-white .relative,
+.theme-gray .relative {
+  box-shadow: none !important;
+}
+
+/* Supprimer la brume sur les éléments avec position absolute */
+.theme-white .absolute,
+.theme-gray .absolute {
+  box-shadow: none !important;
+}
+
+/* Forcer la suppression du gradient Tailwind */
+.theme-white .from-white,
+.theme-white .to-sakura-100 {
+  --tw-gradient-from: #ffffff var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: #ffffff var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: #ffffff !important;
+}
+
+.theme-gray .from-white,
+.theme-gray .to-sakura-100 {
+  --tw-gradient-from: #fcfcfc var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: #fcfcfc var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: #fcfcfc !important;
 }

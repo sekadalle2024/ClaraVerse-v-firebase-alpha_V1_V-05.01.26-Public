@@ -1,9 +1,9 @@
 /**
  * Theme Manager pour E-audit
- * Gère les thèmes : noir, rose (sakura), et gris (Grok-style)
+ * Gère les thèmes : noir, rose (sakura), gris (Grok-style), et blanc
  */
 
-export type ThemeType = 'dark' | 'sakura' | 'gray';
+export type ThemeType = 'dark' | 'sakura' | 'gray' | 'white';
 
 const THEME_STORAGE_KEY = 'e-audit-theme';
 const DARK_MODE_STORAGE_KEY = 'e-audit-dark-mode';
@@ -13,7 +13,7 @@ const DARK_MODE_STORAGE_KEY = 'e-audit-dark-mode';
  */
 export const getCurrentTheme = (): ThemeType => {
   const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-  if (savedTheme === 'dark' || savedTheme === 'sakura' || savedTheme === 'gray') {
+  if (savedTheme === 'dark' || savedTheme === 'sakura' || savedTheme === 'gray' || savedTheme === 'white') {
     return savedTheme;
   }
   return 'sakura'; // Thème par défaut
@@ -34,7 +34,7 @@ export const applyTheme = (theme: ThemeType, darkMode: boolean = false) => {
   const root = document.documentElement;
   
   // Retirer tous les thèmes existants
-  root.classList.remove('theme-dark', 'theme-sakura', 'theme-gray');
+  root.classList.remove('theme-dark', 'theme-sakura', 'theme-gray', 'theme-white');
   root.classList.remove('dark');
   
   // Appliquer le mode sombre si nécessaire
@@ -52,6 +52,9 @@ export const applyTheme = (theme: ThemeType, darkMode: boolean = false) => {
       break;
     case 'gray':
       root.classList.add('theme-gray');
+      break;
+    case 'white':
+      root.classList.add('theme-white');
       break;
   }
   
@@ -78,6 +81,9 @@ export const cycleTheme = () => {
       nextTheme = 'gray';
       break;
     case 'gray':
+      nextTheme = 'white';
+      break;
+    case 'white':
       nextTheme = 'dark';
       break;
     case 'dark':
@@ -148,6 +154,17 @@ export const getThemeInfo = (theme: ThemeType) => {
           primary: '#f3f4f6',
           secondary: '#e5e7eb',
           accent: '#6b7280'
+        }
+      };
+    case 'white':
+      return {
+        name: 'Blanc',
+        description: 'Thème blanc pur et lumineux',
+        icon: '⚪',
+        colors: {
+          primary: '#ffffff',
+          secondary: '#f9fafb',
+          accent: '#3b82f6'
         }
       };
     default:

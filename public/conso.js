@@ -329,15 +329,8 @@
 
       cell.addEventListener("click", (e) => {
         e.stopPropagation();
-        this.showDropdown(
+        this.showAssertionMenu(
           cell,
-          [
-            "Validité",
-            "Exhaustivité",
-            "Formalisation",
-            "Application",
-            "Permanence",
-          ],
           (value) => {
             cell.textContent = value;
             cell.style.backgroundColor = "#e8f5e8";
@@ -353,6 +346,354 @@
           },
         );
       });
+    }
+
+    // ========================================
+    // MENU CONTEXTUEL ASSERTIONS - Style Menu Démarrer
+    // ========================================
+
+    // Liste complète des 50 assertions organisées par catégories
+    getAssertionCategories() {
+      return {
+        "📋 Assertions Financières": [
+          "Validité",
+          "Exhaustivité",
+          "Comptabilisation",
+          "Séparation des exercices",
+          "Évaluation",
+          "Classification",
+          "Droits et Obligations",
+          "Présentation et Information",
+          "Exactitude",
+          "Arithmétique"
+        ],
+        "🔐 Contrôle Interne": [
+          "Application",
+          "Permanence",
+          "Formalisation",
+          "Autorisation",
+          "Approbation",
+          "Séparation des tâches",
+          "Supervision",
+          "Compétence",
+          "Habilitation",
+          "Responsabilisation"
+        ],
+        "📊 Performance & Efficacité": [
+          "Efficacité",
+          "Efficience",
+          "Économie",
+          "Qualité",
+          "Pertinence",
+          "Fiabilité",
+          "Ponctualité",
+          "Alignement Stratégique"
+        ],
+        "📝 Documentation & Traçabilité": [
+          "Traçabilité",
+          "Justification",
+          "Archivage",
+          "Réconciliation",
+          "Standardisation",
+          "Communication",
+          "Clarté",
+          "Accessibilité"
+        ],
+        "🛡️ Sécurité & Conformité": [
+          "Conformité Légale",
+          "Conformité Interne",
+          "Intégrité",
+          "Confidentialité",
+          "Disponibilité",
+          "Sécurité Physique",
+          "Sécurité Logique",
+          "Sauvegarde des actifs"
+        ],
+        "⚙️ Gouvernance & Continuité": [
+          "Continuité d'exploitation",
+          "Unicité",
+          "Indépendance",
+          "Transparence",
+          "Pérennité",
+          "Surveillance",
+          "Maîtrise des risques",
+          "Éthique"
+        ]
+      };
+    }
+
+    showAssertionMenu(targetCell, onSelect) {
+      this.hideDropdown();
+
+      const categories = this.getAssertionCategories();
+
+      // Conteneur principal du menu style "Menu Démarrer" - Rouge foncé / Blanc
+      const menu = document.createElement("div");
+      menu.className = "claraverse-assertion-menu";
+      menu.style.cssText = `
+        position: fixed;
+        background: #ffffff;
+        border: 1px solid #380101;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(56, 1, 1, 0.3), 0 0 0 1px rgba(56, 1, 1, 0.1);
+        z-index: 10000;
+        width: 320px;
+        max-height: 450px;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      `;
+
+      // Positionnement
+      const rect = targetCell.getBoundingClientRect();
+      const menuHeight = 450;
+      const menuWidth = 320;
+
+      // Calculer la position optimale
+      let top = rect.bottom + 5;
+      let left = rect.left;
+
+      // Ajuster si le menu dépasse en bas
+      if (top + menuHeight > window.innerHeight) {
+        top = rect.top - menuHeight - 5;
+      }
+
+      // Ajuster si le menu dépasse à droite
+      if (left + menuWidth > window.innerWidth) {
+        left = window.innerWidth - menuWidth - 10;
+      }
+
+      menu.style.top = `${top}px`;
+      menu.style.left = `${left}px`;
+
+      // En-tête du menu - Rouge foncé comme Menu Démarrer
+      const header = document.createElement("div");
+      header.style.cssText = `
+        background: #380101;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #2A0101;
+        border-radius: 11px 11px 0 0;
+      `;
+      header.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 14px;">▶</span>
+          <span style="color: white; font-weight: 600; font-size: 14px;">Sélectionner une Assertion</span>
+        </div>
+        <span id="close-assertion-menu" style="color: white; cursor: pointer; font-size: 18px; opacity: 0.8;">&times;</span>
+      `;
+      menu.appendChild(header);
+
+      // Zone de recherche - Fond blanc
+      const searchContainer = document.createElement("div");
+      searchContainer.style.cssText = `
+        padding: 10px 12px;
+        background: #f5f5f5;
+        border-bottom: 1px solid #e0e0e0;
+      `;
+      const searchInput = document.createElement("input");
+      searchInput.type = "text";
+      searchInput.placeholder = "🔍 Rechercher une assertion...";
+      searchInput.style.cssText = `
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #333;
+        font-size: 13px;
+        outline: none;
+        box-sizing: border-box;
+      `;
+      searchInput.addEventListener("focus", () => {
+        searchInput.style.borderColor = "#380101";
+        searchInput.style.boxShadow = "0 0 0 2px rgba(56, 1, 1, 0.2)";
+      });
+      searchInput.addEventListener("blur", () => {
+        searchInput.style.borderColor = "#ccc";
+        searchInput.style.boxShadow = "none";
+      });
+      searchContainer.appendChild(searchInput);
+      menu.appendChild(searchContainer);
+
+      // Zone scrollable des catégories - Fond blanc
+      const scrollContainer = document.createElement("div");
+      scrollContainer.style.cssText = `
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 8px 0;
+        background: #ffffff;
+        scrollbar-width: thin;
+        scrollbar-color: #380101 #f0f0f0;
+      `;
+
+      // Créer les catégories et items
+      Object.entries(categories).forEach(([categoryName, assertions]) => {
+        const categoryDiv = document.createElement("div");
+        categoryDiv.className = "assertion-category";
+        categoryDiv.dataset.category = categoryName;
+
+        // En-tête de catégorie (cliquable pour expand/collapse) - Style rouge foncé
+        const categoryHeader = document.createElement("div");
+        categoryHeader.style.cssText = `
+          padding: 10px 16px;
+          color: #380101;
+          font-weight: 600;
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          cursor: pointer;
+          background: rgba(56, 1, 1, 0.08);
+          margin: 4px 8px;
+          border-radius: 6px;
+          transition: background 0.2s;
+        `;
+        categoryHeader.innerHTML = `
+          <span>${categoryName}</span>
+          <span class="category-arrow" style="transition: transform 0.2s; color: #380101;">▼</span>
+        `;
+
+        // Items de la catégorie
+        const itemsContainer = document.createElement("div");
+        itemsContainer.className = "category-items";
+        itemsContainer.style.cssText = `
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+          max-height: 500px;
+        `;
+
+        assertions.forEach((assertion) => {
+          const item = document.createElement("div");
+          item.className = "assertion-item";
+          item.dataset.assertion = assertion.toLowerCase();
+          item.textContent = assertion;
+          item.style.cssText = `
+            padding: 10px 16px 10px 28px;
+            color: #555;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.15s ease;
+            border-left: 3px solid transparent;
+            margin: 2px 8px;
+            border-radius: 4px;
+          `;
+
+          item.addEventListener("mouseenter", () => {
+            item.style.background = "rgba(56, 1, 1, 0.1)";
+            item.style.borderLeftColor = "#380101";
+            item.style.color = "#1A0000";
+          });
+
+          item.addEventListener("mouseleave", () => {
+            item.style.background = "transparent";
+            item.style.borderLeftColor = "transparent";
+            item.style.color = "#555";
+          });
+
+          item.addEventListener("click", (e) => {
+            e.stopPropagation();
+            onSelect(assertion);
+            this.hideDropdown();
+          });
+
+          itemsContainer.appendChild(item);
+        });
+
+        // Toggle expand/collapse
+        let isExpanded = true;
+        categoryHeader.addEventListener("click", (e) => {
+          e.stopPropagation();
+          isExpanded = !isExpanded;
+          itemsContainer.style.maxHeight = isExpanded ? "500px" : "0px";
+          categoryHeader.querySelector(".category-arrow").style.transform = isExpanded ? "rotate(0deg)" : "rotate(-90deg)";
+        });
+
+        categoryHeader.addEventListener("mouseenter", () => {
+          categoryHeader.style.background = "rgba(56, 1, 1, 0.15)";
+        });
+        categoryHeader.addEventListener("mouseleave", () => {
+          categoryHeader.style.background = "rgba(56, 1, 1, 0.08)";
+        });
+
+        categoryDiv.appendChild(categoryHeader);
+        categoryDiv.appendChild(itemsContainer);
+        scrollContainer.appendChild(categoryDiv);
+      });
+
+      menu.appendChild(scrollContainer);
+
+      // Fonction de recherche
+      searchInput.addEventListener("input", (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const allItems = scrollContainer.querySelectorAll(".assertion-item");
+        const allCategories = scrollContainer.querySelectorAll(".assertion-category");
+
+        if (searchTerm === "") {
+          // Afficher tout
+          allCategories.forEach(cat => cat.style.display = "block");
+          allItems.forEach(item => item.style.display = "block");
+        } else {
+          // Filtrer
+          allCategories.forEach(category => {
+            const items = category.querySelectorAll(".assertion-item");
+            let hasVisibleItem = false;
+
+            items.forEach(item => {
+              const matches = item.dataset.assertion.includes(searchTerm) ||
+                item.textContent.toLowerCase().includes(searchTerm);
+              item.style.display = matches ? "block" : "none";
+              if (matches) hasVisibleItem = true;
+            });
+
+            category.style.display = hasVisibleItem ? "block" : "none";
+            // Expand la catégorie si elle a des résultats
+            if (hasVisibleItem) {
+              category.querySelector(".category-items").style.maxHeight = "500px";
+              category.querySelector(".category-arrow").style.transform = "rotate(0deg)";
+            }
+          });
+        }
+      });
+
+      // Bouton fermer
+      header.querySelector("#close-assertion-menu").addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.hideDropdown();
+      });
+
+      document.body.appendChild(menu);
+      this.currentDropdown = menu;
+      this.dropdownVisible = true;
+
+      // Focus sur la recherche
+      setTimeout(() => searchInput.focus(), 100);
+
+      // Fermer en cliquant ailleurs
+      setTimeout(() => {
+        const closeHandler = (e) => {
+          if (!menu.contains(e.target)) {
+            this.hideDropdown();
+            document.removeEventListener("click", closeHandler);
+          }
+        };
+        document.addEventListener("click", closeHandler);
+      }, 100);
+
+      // Fermer avec Escape
+      const escapeHandler = (e) => {
+        if (e.key === "Escape") {
+          this.hideDropdown();
+          document.removeEventListener("keydown", escapeHandler);
+        }
+      };
+      document.addEventListener("keydown", escapeHandler);
     }
 
     setupConclusionCell(cell, table) {

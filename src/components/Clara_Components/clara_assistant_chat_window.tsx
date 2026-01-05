@@ -531,45 +531,27 @@ const WelcomeScreen: React.FC<{
 
 /**
  * Loading screen component displayed when Clara is initializing
+ * Centré verticalement entre le logo et la zone de saisie (style Grok/ChatGPT)
  */
-const LoadingScreen: React.FC<{
-  userName?: string;
-}> = ({ userName }) => {
+const LoadingScreen: React.FC = () => {
   return (
-    <div className="flex items-center justify-center h-full p-8">
-      <div className="max-w-md text-center">
+    <div className="flex flex-col items-center justify-center h-full p-8" style={{ minHeight: 'calc(100vh - 200px)' }}>
+      <div className="max-w-md text-center flex flex-col items-center">
         {/* Loading Animation - Logo carré */}
-        <div className="w-20 h-20 flex items-center justify-center mx-auto mb-6 animate-pulse">
+        <div className="w-20 h-20 flex items-center justify-center mb-6 animate-pulse">
           <img src={logo} alt="E-audit Logo" className="w-full h-full object-contain" />
         </div>
         
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-          Initializing E-audit...
+          E-audit
         </h2>
         
         <p className="text-gray-600 dark:text-gray-400 mb-6">
-          {userName ? `Welcome back, ${userName}! ` : ''}
-          Setting up your AI assistant and loading your chat history.
+          Automatisez vos activités d'audit, risque, controle interne et fraude
         </p>
 
-        {/* Loading Steps */}
-        <div className="space-y-2 text-sm text-gray-500 dark:text-gray-400">
-          <div className="flex items-center justify-center gap-2">
-            <div className="w-2 h-2 bg-sakura-500 rounded-full animate-bounce"></div>
-            <span>Loading chat sessions...</span>
-          </div>
-          <div className="flex items-center justify-center gap-2">
-            <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-            <span>Initializing AI models...</span>
-          </div>
-          <div className="flex items-center justify-center gap-2">
-            <div className="w-2 h-2 bg-pink-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-            <span>Preparing workspace...</span>
-          </div>
-        </div>
-
-        {/* Progress bar */}
-        <div className="mt-6 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+        {/* Progress bar - Centrée */}
+        <div className="w-full max-w-xs bg-gray-200 dark:bg-gray-700 rounded-full h-2">
           <div className="bg-gradient-to-r from-purple-500 to-sakura-500 h-2 rounded-full animate-pulse" style={{ width: '60%' }}></div>
         </div>
       </div>
@@ -806,7 +788,7 @@ const ClaraChatWindow: React.FC<ClaraChatWindowProps> = ({
       <div className="max-w-4xl mx-auto">
         {/* Loading screen when Clara is initializing */}
         {isInitializing ? (
-          <LoadingScreen userName={userName} />
+          <LoadingScreen />
         ) : /* Welcome screen when no messages */ messages.length === 0 ? (
           <WelcomeScreen userName={userName} />
         ) : shouldUseVirtualization ? (

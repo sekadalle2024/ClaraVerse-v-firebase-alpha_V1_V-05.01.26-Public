@@ -175,10 +175,10 @@
       this.menuElement.className = "contextual-menu-accordion";
       this.menuElement.style.cssText = `
         position: fixed;
-        background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #ffffff;
+        border: 1px solid #380101;
         border-radius: 16px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(220, 53, 69, 0.15);
+        box-shadow: 0 20px 60px rgba(56, 1, 1, 0.3), 0 0 40px rgba(56, 1, 1, 0.1);
         padding: 0;
         z-index: 15000;
         display: none;
@@ -195,12 +195,13 @@
       const header = document.createElement("div");
       header.className = "menu-header";
       header.style.cssText = `
-        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        background: #380101;
         padding: 14px 18px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid #2A0101;
+        border-radius: 15px 15px 0 0;
       `;
       header.innerHTML = `
         <div style="display: flex; align-items: center; gap: 10px;">
@@ -213,7 +214,7 @@
 
       const sectionsContainer = document.createElement("div");
       sectionsContainer.className = "menu-sections-container";
-      sectionsContainer.style.cssText = `max-height: 450px; overflow-y: auto; padding: 8px 0;`;
+      sectionsContainer.style.cssText = `max-height: 450px; overflow-y: auto; padding: 8px 0; background: #ffffff;`;
 
       this.getMenuSections().forEach(section => {
         sectionsContainer.appendChild(this.createAccordionSection(section));
@@ -235,15 +236,15 @@
       header.innerHTML = `
         <div style="display: flex; align-items: center; gap: 12px;">
           <span style="font-size: 16px; opacity: 0.9;">${section.icon}</span>
-          <span style="color: #e0e0e0; font-weight: 500; font-size: 14px;">${section.title}</span>
+          <span style="color: #555; font-weight: 500; font-size: 14px;">${section.title}</span>
         </div>
-        <span class="accordion-arrow" style="color: #888; font-size: 12px; transition: transform 0.3s ease;">›</span>
+        <span class="accordion-arrow" style="color: #380101; font-size: 12px; transition: transform 0.3s ease;">›</span>
       `;
 
       header.addEventListener("mouseenter", () => {
         if (!this.expandedSections.has(section.id)) {
-          header.style.background = "rgba(255, 255, 255, 0.05)";
-          header.style.borderLeftColor = "rgba(220, 53, 69, 0.5)";
+          header.style.background = "rgba(56, 1, 1, 0.08)";
+          header.style.borderLeftColor = "rgba(56, 1, 1, 0.5)";
         }
       });
       header.addEventListener("mouseleave", () => {
@@ -255,7 +256,7 @@
 
       const content = document.createElement("div");
       content.className = "accordion-content";
-      content.style.cssText = `max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: rgba(0, 0, 0, 0.2); margin: 0 8px; border-radius: 0 0 8px 8px;`;
+      content.style.cssText = `max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: rgba(56, 1, 1, 0.05); margin: 0 8px; border-radius: 0 0 8px 8px;`;
 
       section.items.forEach(item => content.appendChild(this.createMenuItem(item)));
 
@@ -272,11 +273,11 @@
     createMenuItem(item) {
       const menuItem = document.createElement("div");
       menuItem.className = "accordion-item";
-      menuItem.style.cssText = `display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 10px 44px; cursor: pointer; transition: all 0.2s ease; color: #b0b0b0; font-size: 13px;`;
-      menuItem.innerHTML = `<span>${item.text}</span>${item.shortcut ? `<span style="font-size: 11px; color: #666; background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 4px;">${item.shortcut}</span>` : ''}`;
+      menuItem.style.cssText = `display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 10px 44px; cursor: pointer; transition: all 0.2s ease; color: #666; font-size: 13px;`;
+      menuItem.innerHTML = `<span>${item.text}</span>${item.shortcut ? `<span style="font-size: 11px; color: #888; background: rgba(56, 1, 1, 0.1); padding: 2px 6px; border-radius: 4px;">${item.shortcut}</span>` : ''}`;
 
-      menuItem.addEventListener("mouseenter", () => { menuItem.style.background = "rgba(220, 53, 69, 0.15)"; menuItem.style.color = "#ffffff"; });
-      menuItem.addEventListener("mouseleave", () => { menuItem.style.background = "transparent"; menuItem.style.color = "#b0b0b0"; });
+      menuItem.addEventListener("mouseenter", () => { menuItem.style.background = "rgba(56, 1, 1, 0.15)"; menuItem.style.color = "#1A0000"; });
+      menuItem.addEventListener("mouseleave", () => { menuItem.style.background = "transparent"; menuItem.style.color = "#666"; });
       menuItem.addEventListener("click", (e) => {
         e.stopPropagation();
         if (item.action) { try { item.action(); } catch (err) { this.showAlert(`❌ Erreur: ${err.message}`); } }
@@ -297,8 +298,8 @@
         this.expandedSections.add(sectionId);
         content.style.maxHeight = content.scrollHeight + "px";
         arrow.style.transform = "rotate(90deg)";
-        header.style.background = "rgba(220, 53, 69, 0.2)";
-        header.style.borderLeftColor = "#dc3545";
+        header.style.background = "rgba(56, 1, 1, 0.15)";
+        header.style.borderLeftColor = "#380101";
       }
     }
 

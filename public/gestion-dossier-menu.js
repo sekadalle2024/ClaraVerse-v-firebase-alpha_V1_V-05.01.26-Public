@@ -106,44 +106,8 @@
         }
 
         createFloatingButton() {
-            // Vérifier si le bouton flottant existe déjà
-            if (document.getElementById('gestion-electro-floating-btn')) return;
-
-            const floatingBtn = document.createElement('button');
-            floatingBtn.id = 'gestion-electro-floating-btn';
-            floatingBtn.innerHTML = '📂';
-            floatingBtn.title = 'Gestion électronique des documents';
-            floatingBtn.style.cssText = `
-                position: fixed;
-                bottom: 100px;
-                right: 20px;
-                width: 50px;
-                height: 50px;
-                border-radius: 50%;
-                background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
-                border: none;
-                box-shadow: 0 4px 15px rgba(66, 133, 244, 0.4);
-                cursor: pointer;
-                font-size: 24px;
-                z-index: 9999;
-                transition: all 0.3s ease;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            `;
-
-            floatingBtn.addEventListener('mouseenter', () => {
-                floatingBtn.style.transform = 'scale(1.1)';
-                floatingBtn.style.boxShadow = '0 6px 20px rgba(66, 133, 244, 0.5)';
-            });
-            floatingBtn.addEventListener('mouseleave', () => {
-                floatingBtn.style.transform = 'scale(1)';
-                floatingBtn.style.boxShadow = '0 4px 15px rgba(66, 133, 244, 0.4)';
-            });
-            floatingBtn.addEventListener('click', () => this.toggle());
-
-            document.body.appendChild(floatingBtn);
-            debug.log('✅ Bouton flottant Gestion électro créé');
+            // Bouton flottant désactivé - utiliser uniquement le bouton dans la sidebar
+            debug.log('Bouton flottant désactivé');
         }
 
         injectButton(sidebar) {

@@ -1,6 +1,6 @@
 /**
  * Theme Selector Component
- * Permet de basculer entre les thèmes : noir, rose (sakura), et gris (Grok-style)
+ * Permet de basculer entre les thèmes : noir, rose (sakura), gris (Grok-style), et blanc
  */
 
 import React, { useState, useEffect } from 'react';
@@ -51,7 +51,7 @@ const ThemeSelector: React.FC<ThemeSelectorProps> = ({
     setDarkMode(newDarkMode);
   };
 
-  const themes: ThemeType[] = ['sakura', 'gray', 'dark'];
+  const themes: ThemeType[] = ['sakura', 'gray', 'white', 'dark'];
   const currentThemeInfo = getThemeInfo(currentTheme);
 
   return (

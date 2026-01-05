@@ -266,46 +266,11 @@
         }
 
         // ========================================
-        // CRÉATION DU BOUTON FLOTTANT
+        // CRÉATION DU BOUTON FLOTTANT - DÉSACTIVÉ
         // ========================================
         createFloatingButton() {
-            if (document.getElementById('gestion-electro-floating-btn-v2')) return;
-
-            const floatingBtn = document.createElement('button');
-            floatingBtn.id = 'gestion-electro-floating-btn-v2';
-            floatingBtn.innerHTML = '📂';
-            floatingBtn.title = 'Gestion électronique des documents (V2)';
-            floatingBtn.style.cssText = `
-                position: fixed;
-                bottom: 160px;
-                right: 20px;
-                width: 56px;
-                height: 56px;
-                border-radius: 50%;
-                background: linear-gradient(135deg, #4285f4 0%, #34a853 50%, #fbbc05 75%, #ea4335 100%);
-                border: none;
-                box-shadow: 0 4px 20px rgba(66, 133, 244, 0.5);
-                cursor: pointer;
-                font-size: 26px;
-                z-index: 9998;
-                transition: all 0.3s ease;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            `;
-
-            floatingBtn.addEventListener('mouseenter', () => {
-                floatingBtn.style.transform = 'scale(1.1) rotate(5deg)';
-                floatingBtn.style.boxShadow = '0 6px 25px rgba(66, 133, 244, 0.6)';
-            });
-            floatingBtn.addEventListener('mouseleave', () => {
-                floatingBtn.style.transform = 'scale(1) rotate(0deg)';
-                floatingBtn.style.boxShadow = '0 4px 20px rgba(66, 133, 244, 0.5)';
-            });
-            floatingBtn.addEventListener('click', () => this.toggle());
-
-            document.body.appendChild(floatingBtn);
-            debug.log('Bouton flottant V2 créé');
+            // Bouton flottant désactivé - utiliser uniquement le bouton dans la sidebar
+            debug.log('Bouton flottant V2 désactivé');
         }
 
         // ========================================
